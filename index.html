@@ -15,6 +15,9 @@
         function send_to_page(page) {
             window.location.replace(page)
         }
+
+        send_to_page("en"); // send to english by default
+
         // check language preference
         var langs = window.navigator.languages;
         for (val of langs) {

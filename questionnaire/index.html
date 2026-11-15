@@ -15,12 +15,14 @@
         function send_to_page(page) {
             window.location.replace(page)
         }
+
         // check language preference
-        var langs = window.navigator.languages;
+        var langs = window.navigator.languages.concat(window.navigator.language);
         for (val of langs) {
             if (val.indexOf('en') >= 0) { send_to_page("en"); break; }
             else if (val.indexOf('fr') >= 0) { send_to_page("fr"); break; }
         }
+
         // If nothing found, english by default
         send_to_page("en")
         // If all else fails, let the user select below.
