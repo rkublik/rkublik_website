@@ -9,7 +9,7 @@ $(document).ready(function () {
     $("#contents").html("");
 
     ['project', 'projet'].forEach(function (proj) {
-        if (search_dict[proj]) {
+        if (proj in search_dict) {
             const url = "stories/" + search_dict[proj] + ".html";
             $("#contents").load(url);
         }
