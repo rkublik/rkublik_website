@@ -80,4 +80,62 @@
         transparentes à mesure que la taille du pas augmente.
     </p>
     <img src="/assets/imgs/LATSmovie.gif" alt="Impulsion électrique se propageant à travers deux cellules nerveuses.">
+    <hr>
+    <h3>Réflexion personnelle</h3>
+    <p>
+        Bien qu'il fût gratifiant de voir l'ensemble prendre forme, l'aspect sur lequel je reviens sans cesse est celui
+        où j'ai
+        été confronté à un blocage.
+    </p>
+    <p>
+        Mon implémentation échouait sur un cas simple : le déclenchement d'une impulsion électrique devant se propager
+        le long
+        d'un câble rectiligne. Au lieu de cela, la solution devenait instable — pour employer un terme technique, elle «
+        explosait ». Il était évident que l'instabilité survenait au niveau des jonctions entre les différentes sections
+        du
+        câble, mais la cause profonde restait obscure.
+    </p>
+    <p>
+        S'agissait-il d'un simple bug dans mon code, ou d'un problème plus fondamental que je n'avais pas saisi ? En
+        cherchant à
+        déboguer le code, j'ai approfondi l'étude des méthodes numériques que j'utilisais. Il est bien connu que la
+        méthode de
+        Crank-Nicolson — celle que j'employais — peut générer des oscillations parasites dans la solution si les pas de
+        calcul
+        sont trop grands ; toutefois, comme ces oscillations s'atténuent dans des conditions normales, cette méthode est
+        considérée comme inconditionnellement stable. Or, je ne me trouvais pas dans des conditions normales : le
+        couplage entre
+        les sections, combiné à des pas de temps démesurément grands choisis par l'algorithme, a créé une situation
+        critique.
+    </p>
+    <p>
+        Mes recherches m'ont rapidement conduit à CVODE, une suite de solveurs numériques développée au Lawrence
+        Livermore
+        National Laboratory. Pour les problèmes dits « raides » (stiff problems) — où les différentes composantes de la
+        solution
+        évoluent à des vitesses variées —, cette bibliothèque préconise l'utilisation de méthodes basées sur les
+        formules de
+        différenciation rétrograde (BDF, pour *Backwards Differentiation Formula*). La méthode BDF d'ordre deux
+        présentait une
+        complexité et une précision comparables à celles de Crank-Nicolson, mais sans engendrer d'oscillations (elle
+        permettait,
+        au contraire, de les amortir). À ce stade, n'ayant décelé aucune erreur manifeste dans mon code, j'ai décidé de
+        tester
+        la méthode BDF. Pour le cas de test qui posait problème auparavant, j'ai alors obtenu une solution bien plus
+        conforme à
+        ce qui était attendu.
+    </p>
+    <p>
+        Bien que ce fût le tournant décisif du projet, il restait encore beaucoup à faire. Le changement de schéma
+        numérique
+        sous-jacent a nécessité une refonte complète du reste du système, une tâche qui relevait toutefois davantage de
+        la
+        routine.
+    </p>
+    <p>
+        J'ai souvent observé ce phénomène au cours de ma carrière. À mes yeux, les aspects les plus passionnants d'un
+        projet
+        sont précisément ceux pour lesquels personne ne sait comment trouver une solution — voire si une solution
+        existe. J'aime
+        démêler les ambiguïtés et me livrer à l'expérimentation qu'exige la création de quelque chose de nouveau.</p>
 </div>

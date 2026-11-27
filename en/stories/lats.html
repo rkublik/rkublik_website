@@ -85,4 +85,52 @@
         represent the voltage, and the sections of the cell become transparent as the step size increases.
     </p>
     <img src="../assets/imgs/LATSmovie.gif" alt="Electrical pulse travelling through two nerve cells.">
+    <hr>
+    <h3>Personal Reflection</h3>
+    <p>While it was gratifying to see it all come together, the part I keep returning to is the part where I was stuck.
+    </p>
+    <p>
+        My implementation was failing on a simple case: triggering an electrical pulse that should travel down a
+        straight cable.
+        Instead, the solution became unstable, and in technical terms, blew up. It was clear that the instability was
+        happening
+        where the different sections of the cable joined together, but the cause wasn't clear.
+    </p>
+    <p>
+        Was it just a bug in my implementation code, or was there something more fundamental that I didn't understand?
+        As I
+        attempted to debug the code, I also dug deeper into the numerical methods I was using. It was well known that
+        the
+        Crank-Nicolson method I was using could cause spurious oscillations in the solution for large stepsizes but
+        since these
+        decay under normal circumstances, the scheme is still considered unconditionally stable. I wasn't using it under
+        normal
+        circumstances though: the coupling between the sections and the unreasonably large timesteps the algorithm chose
+        were a
+        fatal combination.
+    </p>
+    <p>
+        My research quickly led me to CVODE, a set of numerical solvers developed at the Lawrence Livermore National
+        Laboratory.
+        For stiff problems, where different components of the solution evolve at different rates, the package suggested
+        using
+        the Backwards Differentiation Formula (BDF) methods. The second order BDF method was comparable in complexity
+        and
+        accuracy to the Crank-Nicolson method, but didn't lead to oscillations (and in fact damped them out). By this
+        point, I
+        hadn't found anything obviously wrong with my code, and so it was worth testing the BDF method. For the simple
+        test case
+        that failed before, I now saw a solution that looked more like what we expected.
+    </p>
+    <p>
+        While this was the turning point in the project, there was still a lot to do. The change of underlying numerical
+        scheme
+        required a complete rework of everything else, but that felt more routine.
+    </p>
+    <p>
+        I've seen this repeat throughout my career. For me, the most interesting parts of the project are the ones no
+        one knows
+        how to solve, or even if there is a solution. I enjoy untangling the ambiguity, and the experimentation that
+        comes with
+        building something new.</p>
 </div>
